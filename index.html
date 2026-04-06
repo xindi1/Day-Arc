@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="A mobile-first 24-hour countdown planner with a visual daily task map." />
+  <title>Day Arc</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Daily 24-hour countdown</p>
+        <h1>Day Arc</h1>
+        <p class="subtext">See the day disappearing in real time and place your tasks inside the remaining arc.</p>
+      </div>
+      <button id="themeToggle" class="ghost-btn" type="button" aria-label="Toggle theme">Light mode</button>
+    </header>
+
+    <main>
+      <section class="card countdown-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="progress-ring" aria-hidden="true">
+            <circle class="ring-bg" cx="60" cy="60" r="46"></circle>
+            <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="46"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-label">Time left today</div>
+            <div id="countdown" class="countdown">00:00:00</div>
+            <div id="percentComplete" class="percent-complete">0% elapsed</div>
+          </div>
+        </div>
+
+        <div class="countdown-stats">
+          <div class="stat">
+            <span class="stat-label">Now</span>
+            <strong id="currentTime">00:00</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Date</span>
+            <strong id="currentDate">—</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Tasks</span>
+            <strong id="taskCount">0 scheduled</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card quick-add-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Plan the day</p>
+            <h2>Task builder</h2>
+          </div>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <label>
+            <span>Task name</span>
+            <input id="taskTitle" name="taskTitle" type="text" maxlength="80" placeholder="Deep work, calls, workout, errands" required />
+          </label>
+
+          <div class="row two-up">
+            <label>
+              <span>Start</span>
+              <input id="taskStart" name="taskStart" type="time" required />
+            </label>
+            <label>
+              <span>End</span>
+              <input id="taskEnd" name="taskEnd" type="time" required />
+            </label>
+          </div>
+
+          <div class="row two-up">
+            <label>
+              <span>Lane</span>
+              <select id="taskLane" name="taskLane">
+                <option value="Focus">Focus</option>
+                <option value="Admin">Admin</option>
+                <option value="Health">Health</option>
+                <option value="Home">Home</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </label>
+            <label>
+              <span>Priority</span>
+              <select id="taskPriority" name="taskPriority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            <span>Notes</span>
+            <textarea id="taskNotes" name="taskNotes" rows="3" maxlength="200" placeholder="Optional context"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Add task</button>
+            <button id="resetDayBtn" class="ghost-btn danger" type="button">Clear day</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card timeline-card">
+        <div class="section-heading inline-actions">
+          <div>
+            <p class="eyebrow">Visual schedule</p>
+            <h2>24-hour map</h2>
+          </div>
+          <div class="legend">
+            <span data-lane="Focus">Focus</span>
+            <span data-lane="Admin">Admin</span>
+            <span data-lane="Health">Health</span>
+            <span data-lane="Home">Home</span>
+            <span data-lane="Personal">Personal</span>
+          </div>
+        </div>
+
+        <div class="timeline-layout">
+          <div class="timeline-header">
+            <span>00</span>
+            <span>06</span>
+            <span>12</span>
+            <span>18</span>
+            <span>24</span>
+          </div>
+          <div class="timeline-grid-wrap">
+            <div id="timelineGrid" class="timeline-grid"></div>
+            <div id="nowLine" class="now-line" aria-hidden="true">
+              <span>Now</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card list-card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Queue</p>
+            <h2>Today’s tasks</h2>
+          </div>
+        </div>
+        <div id="emptyState" class="empty-state">No tasks yet. Add one above to map it onto the day.</div>
+        <div id="taskList" class="task-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
